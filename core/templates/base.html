@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ToDo Django{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <h1>ToDo Django</h1>
+    <nav>
+      <a href="{% url 'tarefa_list' %}">Início</a>
+      <a href="{% url 'tarefa_create' %}">Nova Tarefa</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ToDo Django</p>
+  </footer>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

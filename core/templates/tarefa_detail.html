@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes da Tarefa{% endblock %}
+
+{% block content %}
+  <h1>{{ task.title }}</h1>
+  <p><strong>Descrição:</strong> {{ task.description|default:"(sem descrição)" }}</p>
+  <p><strong>Concluída:</strong> {% if task.completed %}Sim{% else %}Não{% endif %}</p>
+  <p><strong>Criada em:</strong> {{ task.created_at|date:"d/m/Y H:i" }}</p>
+  <p><strong>Atualizada em:</strong> {{ task.updated_at|date:"d/m/Y H:i" }}</p>
+
+  <div class="actions">
+    <a href="{% url 'tarefa_update' task.pk %}">Editar</a> |
+    <a href="{% url 'tarefa_delete' task.pk %}">Excluir</a> |
+    <a href="{% url 'tarefa_list' %}">Voltar à lista</a>
+  </div>
+{% endblock %}

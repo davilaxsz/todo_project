@@ -16,7 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from tasks.views import TarefaListView, TarefaDetailView
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', TarefaListView.as_view(), name='tarefa_list'),
+    path('<int:pk>/', TarefaDetailView.as_view(), name='tarefa_detail'),
+
 ]
