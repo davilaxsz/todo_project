@@ -16,12 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from tasks.views import TarefaListView, TarefaDetailView
+from tasks.views import TarefaListView, TarefaDetailView, criar_tarefa, editar_tarefa, excluir_tarefa
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', TarefaListView.as_view(), name='tarefa_list'),
     path('<int:pk>/', TarefaDetailView.as_view(), name='tarefa_detail'),
-
+    path('nova/', criar_tarefa, name='criar_tarefa'),
+    path('editar/<int:pk>/', editar_tarefa, name='editar_tarefa'),
+    path('excluir/<int:pk>/', excluir_tarefa, name='excluir_tarefa'),
 ]
